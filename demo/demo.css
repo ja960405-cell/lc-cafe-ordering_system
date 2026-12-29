@@ -9,9 +9,3 @@
 .start .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.75rem}
 .start .links a{display:block;padding:.9rem 1rem;border:2px solid var(--acc);border-radius:3px;color:var(--acc);font-weight:700;text-decoration:none}.start .links a:hover{background:var(--acc);color:#fff}.start .links small{display:block;margin-top:.2rem;font-weight:500;color:inherit}
 .start .note{padding:.9rem 1rem;background:#fff3dc;border-left:4px solid var(--hot)}
-/* 資料庫預覽 */
-.dbv{max-width:1280px;grid-template-columns:230px minmax(0,1fr);align-items:start;padding-block:1.25rem 3rem}.dbv h2{margin:0}.dbv #table{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;min-width:0;scroll-margin-top:1rem}.dbv h3{margin-top:1rem}
-#list{display:grid;gap:1rem}#list div{display:grid;gap:.35rem}#list h2{font-size:1rem;color:var(--mute)}
-#list a{display:block;padding:.45rem .75rem;border:1px solid var(--line);border-radius:3px;font-weight:700;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}#list small{font-weight:500}#list a:hover{border-color:var(--acc)}#list a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}#list a[aria-current=page] small{color:inherit}
-.dbv #table small{margin-top:.15rem;font-size:.95rem;font-weight:500}.dbv table{font-size:.92rem}.dbv th,.dbv #rows td{white-space:nowrap}.dbv #cols td:last-child{min-width:260px}.dbv i{color:var(--mute);font-style:normal}.dbv code{font-size:.88rem}.dbv #cols td:nth-child(2){min-width:130px;max-width:230px}.dbv #cols td:nth-child(3){white-space:nowrap}.dbv .key{padding:.05rem .4rem;border:1px solid var(--field);border-radius:3px;font-size:.8rem;font-weight:700}
-@media(max-width:760px){.dbv{grid-template-columns:minmax(0,1fr)}#list{gap:.6rem}#list div{grid-template-columns:repeat(2,minmax(0,1fr))}#list h2{grid-column:1/-1}#list a{font-size:.92rem}}

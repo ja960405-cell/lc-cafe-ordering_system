@@ -18,7 +18,7 @@
 
 > **這是範例。** 範例用的是模擬資料，沒有連接資料庫。操作僅存於瀏覽器，隨時可以重設。
 
-### ▶ [資料庫預覽](https://ja960405-cell.github.io/lc-caffee-ordering/demo/database.html)
+### ▶ [資料庫預覽](docs/資料庫預覽.md)
 
 ### ▶ [開啟範例網頁](https://ja960405-cell.github.io/lc-caffee-ordering/demo/)
 

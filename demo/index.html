@@ -4,6 +4,5 @@
 <div class="note"><p><b>這是範例網頁，用的是模擬資料。</b></p><p>沒有連接資料庫，訂單和會員只存在你自己的瀏覽器，別人看不到，也不會真的付款。請不要填真實的個人資料。</p></div>
 <section><h2>顧客</h2><div class="links"><a href="menu.html?seat=C1">內用點餐<small>桌號 C1，建議用手機看</small></a><a href="menu.html?mode=takeout">外帶點餐<small>要選取餐時間</small></a><a href="menu.html">網頁菜單<small>只能看，不能點餐</small></a><a href="member.html">會員<small>登入、加入、看優惠券</small></a></div></section>
 <section><h2>店家</h2><p>帳號密碼都填好了，直接按登入。畫面是給電腦和平板橫放用的。</p><div class="links"><a href="pos/index.html">櫃台 POS<small>點餐、收款、座位、訂單</small></a><a href="admin/index.html">店家後台<small>帳務、菜單、優惠券、會員、員工、設定</small></a></div></section>
-<section><h2>資料庫</h2><div class="links"><a href="database.html">資料庫預覽<small>13 張表的欄位、關聯和測試資料，只能看</small></a></div></section>
 <section><h2>可以這樣試</h2><ol><li>用「內用點餐」送出一張訂單。</li><li>到 POS 的「訂單」接單，再到「座位」點 C1 收款。</li><li>到後台的「帳務」看剛才那筆收款。</li></ol><p class="acts"><button class="btn plain" id="reset">重設資料</button> <span id="said" role="status"></span></p></section>
 </main><script src="data.js"></script><script src="core.js"></script><script>document.getElementById('reset').onclick = () => { Demo.reset(); document.getElementById('said').textContent = '已經恢復成一開始的模擬資料。'; };</script></body></html>
