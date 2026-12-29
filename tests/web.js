@@ -42,7 +42,7 @@ const type = (p, sel, v) => { const i = p.$(sel); i.value = v; i.dispatchEvent(n
   // 加密連線：不是 https 也不是本機，就不出現登入表單，直接送出也會被擋
   { const plain = { headers: { 'X-Forwarded-Proto': 'http' } }; p = await wrap(await http(B + 'member.php', plain)); ok('沒有加密就不給登入', /https/.test(p.text('main')) && !p.$('[name=password]'), p.text('main'));
     const c = (await page('member.php')).$('main [name=csrf]').value, r = await http(B + 'member.php', { method: 'POST', body: new URLSearchParams({ csrf: c, do: 'login', phone: '0900000002', password: 'test1234' }), headers: plain.headers }); ok('沒有加密時直接送出也擋下', !/您好/.test(await r.text()) && (await page('member.php')).text('main h2') === '會員登入');
-    const s = await fetch(B + 'member.php', { headers: { 'X-Forwarded-Proto': 'https' } }); ok('https 時 cookie 只走加密連線', /secure/i.test(s.headers.getSetCookie().find(x => /^lc_caffee=/.test(x))), s.headers.getSetCookie()); }
+    const s = await fetch(B + 'member.php', { headers: { 'X-Forwarded-Proto': 'https' } }); ok('https 時 cookie 只走加密連線', /secure/i.test(s.headers.getSetCookie().find(x => /^lc_cafe=/.test(x))), s.headers.getSetCookie()); }
   // 外帶線上結帳的姓氏欄
   p = await page('?mode=takeout'); const LC = p.w.LC, day = p.$('#pday').options[p.$('#pday').options.length - 1];
   const r = await (await http(B + 'submit.php', { method: 'POST', body: JSON.stringify({ csrf: LC.csrf, key: LC.key, seat: null, note: '', pickup: day.value + ' ' + day.dataset.times.split(',')[0], items: [{ item_id: 2, quantity: 1, customization: '' }] }) })).json();

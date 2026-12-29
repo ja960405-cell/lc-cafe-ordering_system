@@ -126,7 +126,7 @@
   const strip = () => `<p class="demo-strip"><b>${en() ? 'Demo' : '範例'}</b><span>${en() ? 'Sample data, kept only in your browser' : '模擬資料，只存在你的瀏覽器'}</span><a href="${ROOT}index.html">${en() ? 'All pages' : '回範例首頁'}</a></p>`;
   const act = (what, label, fields = {}, cls = '', confirm = '') => `<form method="post"${confirm ? ` onsubmit="return confirm('${h(confirm)}')"` : ''}><input type="hidden" name="do" value="${what}">${Object.entries(fields).map(([k, v]) => `<input type="hidden" name="${k}" value="${h(v)}">`).join('')}<button class="btn ${cls}">${label}</button></form>`;
   const each = (list, fn, none = '') => list.length ? list.map(fn).join('') : none;
-  const page = (title, cls, body) => { document.title = `${title}｜L & C Caffee 範例`; document.documentElement.lang = en() ? 'en' : 'zh-Hant'; document.body.className = cls; return strip() + body; };
+  const page = (title, cls, body) => { document.title = `${title}｜L & C Café 範例`; document.documentElement.lang = en() ? 'en' : 'zh-Hant'; document.body.className = cls; return strip() + body; };
 
   /** 畫出這一頁；pages 是 { 頁名: { view, post } } */
   function start(pages, api) {

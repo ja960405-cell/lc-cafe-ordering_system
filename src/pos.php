@@ -13,7 +13,7 @@ function pos_host(): string {
 function require_staff(): array { return staff() ?? redirect('login.php'); }
 /** 咖啡色橫幅。後台有店名和圖案；POS 不放店名，只寫目前在哪一桌、哪一頁；新的點餐用咖啡杯圖案表示 */
 function brand_bar(string $place, string $right = '', bool $brand = false): void {
-    echo '<header class="top bar">' . ($brand ? cup() . '<div><h1>L &amp; C Caffee</h1><p class="place" id="place">' . h($place) . '</p></div>' : '<div><h1 id="place">' . ($place === '新的點餐' ? cup() . '<span class="sr">新的點餐</span>' : h($place)) . '</h1></div>') . $right . '</header>';
+    echo '<header class="top bar">' . ($brand ? cup() . '<div><h1>L &amp; C Café</h1><p class="place" id="place">' . h($place) . '</p></div>' : '<div><h1 id="place">' . ($place === '新的點餐' ? cup() . '<span class="sr">新的點餐</span>' : h($place)) . '</h1></div>') . $right . '</header>';
 }
 function exit_button(string $label): string { return '<form method="post" action="logout.php">' . csrf_field() . '<button class="btn">' . $label . '</button></form>'; }
 /** POS 每一頁的頁首。POS 只有三個畫面：點餐、訂單、座位；放另外兩個的按鈕 */

@@ -5,7 +5,7 @@
     const to = GET.get('lang') === 'en' ? 'en' : 'zh'; GET.delete('lang'); window.setLang = to;
   }
   const lang = () => { const q = new URLSearchParams(GET), to = X.en() ? 'zh' : 'en'; q.set('lang', to); return `<a class="lang" id="lang" href="?${h(q)}" aria-label="${to === 'en' ? 'Switch to English' : '切換成中文'}">${to === 'en' ? 'EN' : '中'}</a>`; };
-  const top = (place, right = '', end = '') => `<header class="top bar">${X.CUP}<div><h1>L &amp; C Caffee</h1><p class="place">${h(place)}</p></div>${right}${lang()}${end}</header>`;
+  const top = (place, right = '', end = '') => `<header class="top bar">${X.CUP}<div><h1>L &amp; C Café</h1><p class="place">${h(place)}</p></div>${right}${lang()}${end}</header>`;
   const contact = c => `<address class="${c}"><span>${h(T(ADDRESS))}</span> <span>${T('電話')} ${PHONE}</span></address>`;
   const webTop = (place, now) => top(place, now === 'contact' ? '' : contact('contact'), `<details class="nav" id="nav"><summary aria-label="${T('選單')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary><nav>${[['member', '會員'], ['menu', '菜單'], ['contact', '聯絡方式']].map(([u, t]) => `<a href="${u}.html"${u === now ? ' aria-current="page"' : ''}>${T(t)}</a>`).join('')}</nav></details><script src="assets/nav.js"></script>`);
   const hint = f => `<p class="oops" role="alert" data-hint="${f}" data-text="${h(T('非合法字元：%s', ''))}" data-space="${h(T('空格'))}"></p>`;

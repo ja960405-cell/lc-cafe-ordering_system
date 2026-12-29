@@ -1,9 +1,9 @@
--- L & C Caffee 點餐系統：建表檔（13 張表）
--- 注意：會先刪除並重建資料庫 lc_caffee，裡面的舊資料會消失。
+-- L & C Café 點餐系統：建表檔（13 張表）
+-- 注意：會先刪除並重建資料庫 lc_cafe，裡面的舊資料會消失。
 SET NAMES utf8mb4;
-DROP DATABASE IF EXISTS lc_caffee;
-CREATE DATABASE lc_caffee CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-USE lc_caffee;
+DROP DATABASE IF EXISTS lc_cafe;
+CREATE DATABASE lc_cafe CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE lc_cafe;
 
 -- 1. 會員
 CREATE TABLE members (

@@ -1,6 +1,6 @@
 -- 測試資料（全為虛構）。員工測試密碼都是 test1234，正式使用前請更換。
 SET NAMES utf8mb4;
-USE lc_caffee;
+USE lc_cafe;
 
 INSERT INTO members (member_id, phone, name, birthday, password_hash) VALUES -- 甲、乙的網頁密碼是 test1234，丙還沒設定
  (1,'0900000001','測試會員甲','2000-05-10','$2y$10$vYa1eRBpH7B9jt1AgLveAu2HHWclloe/2oeLGOkHsc.2pWdoVHylS'),

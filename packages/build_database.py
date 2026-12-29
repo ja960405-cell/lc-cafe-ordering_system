@@ -1,10 +1,10 @@
 """重新產生「資料庫預覽」：python3 packages/build_database.py [mysql 的參數，例如 -uroot -p]
-把 db/ 的兩個 SQL 匯入暫時的資料庫 lc_caffee_preview，把 DESCRIBE 和 SELECT 的結果寫進 docs/資料庫預覽.md，最後刪掉暫時的資料庫。
-不會動到 lc_caffee。密碼雜湊只寫「已遮住」。"""
+把 db/ 的兩個 SQL 匯入暫時的資料庫 lc_cafe_preview，把 DESCRIBE 和 SELECT 的結果寫進 docs/資料庫預覽.md，最後刪掉暫時的資料庫。
+不會動到 lc_cafe。"""
 import json, re, subprocess, sys
 from pathlib import Path
 
-ROOT, DB, NOW = Path(__file__).resolve().parent.parent, 'lc_caffee_preview', '2001-01-01 00:00:00'
+ROOT, DB, NOW = Path(__file__).resolve().parent.parent, 'lc_cafe_preview', '2001-01-01 00:00:00'
 MYSQL = ['mysql', *sys.argv[1:], '--default-character-set=utf8mb4']
 
 
@@ -16,7 +16,7 @@ def rows(sql):  # sql 的每一列是一個 JSON_ARRAY(...)
     return [json.loads(x) for x in run(sql).splitlines()]
 
 
-files = [re.sub(r'\blc_caffee\b', DB, (ROOT / 'db' / f).read_text('utf-8')) for f in ('01_schema.sql', '02_seed.sql')]
+files = [re.sub(r'\blc_cafe\b', DB, (ROOT / 'db' / f).read_text('utf-8')) for f in ('01_schema.sql', '02_seed.sql')]
 # 固定時間，才知道哪些欄位是匯入當下的時間
 run(f"SET timestamp = UNIX_TIMESTAMP('{NOW}');\n" + '\n'.join(files))
 try:
@@ -33,10 +33,9 @@ try:
             'cols': [{'name': c[1], 'fk': [[f[2], f[3]] for f in fks if f[0] == t and f[1] == c[1]]} for c in mine],
             'rows': rows(f"SELECT JSON_ARRAY({', '.join('CAST(`%s` AS CHAR)' % c[1] for c in mine)}) FROM {DB}.`{t}` ORDER BY {', '.join(pk)}"),
         }
-        hide = {i for i, c in enumerate(mine) if c[1] == 'password_hash'}
         desc = [x.split('\t') for x in run(f'DESCRIBE {DB}.`{t}`').splitlines()]
         out[t]['desc'] = desc
-        out[t]['rows'] = [['已遮住' if i in hide and v is not None else '匯入時間' if v == NOW else v for i, v in enumerate(r)] for r in out[t]['rows']]
+        out[t]['rows'] = [['匯入時間' if v == NOW else f'`{v}`' if v and v.startswith('$2y$') else v for v in r] for r in out[t]['rows']]
 finally:
     run(f'DROP DATABASE {DB}')
 
@@ -52,14 +51,14 @@ order = ['orders', 'order_items', 'menu_items', 'menu_categories', 'allergens', 
 assert sorted(order) == sorted(out)
 md = f'''# 資料庫預覽
 
-這是把 [`01_schema.sql`](../db/01_schema.sql) 和 [`02_seed.sql`](../db/02_seed.sql) 匯入 MySQL 8.0 後，直接查詢得到的結果。資料都是虛構的，密碼已遮住。
+以下為視覺化預覽可以不用裝到電腦。皆為虛構資料。
+
+[![ER 圖](ER圖.png)](ER圖.png)
 
 ## SHOW TABLES
 
-{grid(['Tables_in_lc_caffee', '說明', '欄位數', '資料筆數'], [[f'[`{t}`](#{t})', out[t]['note'], len(out[t]['cols']), len(out[t]['rows'])] for t in order])}
+{grid(['Tables_in_lc_cafe', '說明', '欄位數', '資料筆數'], [[f'[`{t}`](#{t})', out[t]['note'], len(out[t]['cols']), len(out[t]['rows'])] for t in order])}
 ## 資料表的關聯
-
-[![ER 圖](ER圖.png)](ER圖.png)
 
 {grid(['資料表', '外鍵欄位', '參照'], [[f'[`{t}`](#{t})', f"`{c['name']}`", '、'.join(f'`{a}.{b}`' for a, b in c['fk'])] for t in order for c in out[t]['cols'] if c['fk']])}'''
 for t in order:
@@ -79,6 +78,5 @@ SELECT * FROM {t};
 ```
 
 {grid([c['name'] for c in v['cols']], v['rows'])}'''
-assert '$2y$' not in md
 (ROOT / 'docs' / '資料庫預覽.md').write_text(md, 'utf-8')
 print(len(out), '張表，', sum(len(v['rows']) for v in out.values()), '筆測試資料')

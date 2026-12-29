@@ -22,7 +22,7 @@ function db(): PDO {
     if ($pdo) return $pdo;
     $c = config();
     $pdo = new PDO(
-        getenv('LC_DB_DSN') ?: ($c['dsn'] ?? 'mysql:host=127.0.0.1;dbname=lc_caffee;charset=utf8mb4'),
+        getenv('LC_DB_DSN') ?: ($c['dsn'] ?? 'mysql:host=127.0.0.1;dbname=lc_cafe;charset=utf8mb4'),
         getenv('LC_DB_USER') ?: ($c['user'] ?? 'lc_dev'),
         getenv('LC_DB_PASS') ?: ($c['pass'] ?? ''),
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]
@@ -144,7 +144,7 @@ function name_hint(string $field): string {
 }
 /** 顧客端頁首 */
 function shop_top(string $place, string $right, string $end = ''): void {
-    echo '<header class="top bar">' . cup() . '<div><h1>L &amp; C Caffee</h1><p class="place">'
+    echo '<header class="top bar">' . cup() . '<div><h1>L &amp; C Café</h1><p class="place">'
         . h($place) . '</p></div>' . $right . (isset($_GET['staff']) ? '' : lang_button()) . $end . '</header>';
 }
 function lang_button(): string {
@@ -155,13 +155,13 @@ function lang_button(): string {
 function shop_query(?string $seat, bool $takeout): string { return $seat !== null ? '?seat=' . rawurlencode($seat) : ($takeout ? '?mode=takeout' : ''); }
 function page_top(string $title, string $root = '', string $class = ''): void {
     echo '<!doctype html><html lang="' . ($root === '' && lang() === 'en' ? 'en' : 'zh-Hant') . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width' . ($root === '' ? ',initial-scale=1' : '') . '"><title>'
-        . h($title) . '｜L & C Caffee</title><link rel="preload" href="' . $root . 'assets/fonts/gensen-tw-m-site.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="' . $root . 'assets/fonts.css"><link rel="stylesheet" href="' . $root . 'assets/style.css">' . ($root === '' ? '' : '<link rel="stylesheet" href="' . $root . 'assets/pos.css">') . '</head><body class="' . $class . '">';
+        . h($title) . '｜L & C Café</title><link rel="preload" href="' . $root . 'assets/fonts/gensen-tw-m-site.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="' . $root . 'assets/fonts.css"><link rel="stylesheet" href="' . $root . 'assets/style.css">' . ($root === '' ? '' : '<link rel="stylesheet" href="' . $root . 'assets/pos.css">') . '</head><body class="' . $class . '">';
 }
 function show_flash(): void {
     if ($f = flash()) echo '<p class="flash ' . $f[0] . '" role="status">' . h($f[1]) . '</p>';
 }
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => is_https()]); // 用 https 時，cookie 也只走加密連線
-session_name('lc_caffee');
+session_name('lc_cafe');
 session_start();
 set_exception_handler(function (Throwable $e) {
     error_log((string)$e);

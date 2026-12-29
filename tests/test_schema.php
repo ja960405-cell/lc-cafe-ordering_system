@@ -1,7 +1,7 @@
 <?php
 // 驗證資料庫限制。每個案例都在交易內執行並還原，不會改到資料。
 // 用環境變數 LC_DB_DSN / LC_DB_USER / LC_DB_PASS 指定連線。
-$db = new PDO(getenv('LC_DB_DSN') ?: 'mysql:host=127.0.0.1;dbname=lc_caffee;charset=utf8mb4',
+$db = new PDO(getenv('LC_DB_DSN') ?: 'mysql:host=127.0.0.1;dbname=lc_cafe;charset=utf8mb4',
     getenv('LC_DB_USER') ?: 'lc_dev', getenv('LC_DB_PASS') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 $fail = 0; $n = 0;
 function report(string $name, bool $ok, string $info = ''): void {
