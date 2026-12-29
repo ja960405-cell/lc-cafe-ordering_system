@@ -20,15 +20,15 @@
 
 ### ▶ [資料庫預覽](docs/資料庫預覽.md)
 
-### ▶ [開啟範例網頁](https://ja960405-cell.github.io/lc-caffee-ordering/demo/)
+### ▶ [開啟範例網頁](https://ja960405-cell.github.io/lc-cafe-ordering_system/demo/)
 
 | 直接前往 | 內容 |
 |---|---|
-| [內用點餐](https://ja960405-cell.github.io/lc-caffee-ordering/demo/menu.html?seat=C1) | 選餐點、送出訂單、看明細、結帳 |
-| [外帶點餐](https://ja960405-cell.github.io/lc-caffee-ordering/demo/menu.html?mode=takeout) | 選取餐時間、填取餐人 |
-| [網頁菜單](https://ja960405-cell.github.io/lc-caffee-ordering/demo/menu.html) | 只能看菜單，另有會員和聯絡方式 |
-| [櫃台 POS](https://ja960405-cell.github.io/lc-caffee-ordering/demo/pos/index.html) | 點餐收款、訂單、座位，請用電腦或平板開 |
-| [店家後台](https://ja960405-cell.github.io/lc-caffee-ordering/demo/admin/index.html) | 帳務、菜單、優惠券、會員、員工、設定，請用電腦或平板開 |
+| [內用點餐](https://ja960405-cell.github.io/lc-cafe-ordering_system/demo/menu.html?seat=C1) | 選餐點、送出訂單、看明細、結帳 |
+| [外帶點餐](https://ja960405-cell.github.io/lc-cafe-ordering_system/demo/menu.html?mode=takeout) | 選取餐時間、填取餐人 |
+| [網頁菜單](https://ja960405-cell.github.io/lc-cafe-ordering_system/demo/menu.html) | 只能看菜單，另有會員和聯絡方式 |
+| [櫃台 POS](https://ja960405-cell.github.io/lc-cafe-ordering_system/demo/pos/index.html) | 點餐收款、訂單、座位，請用電腦或平板開 |
+| [店家後台](https://ja960405-cell.github.io/lc-cafe-ordering_system/demo/admin/index.html) | 帳務、菜單、優惠券、會員、員工、設定，請用電腦或平板開 |
 
 ## 安裝
 
