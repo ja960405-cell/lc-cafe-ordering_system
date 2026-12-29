@@ -1,6 +1,7 @@
 # L & C Caffee 點餐系統
 
 > **這是「資料庫系統與實習」的期末作業。**
+>  **開始的ER圖和DB建立，到初始的PHP架構與編寫皆為人工，僅後續的美化與檢核加上GIT的部分建立上傳是由AI輔助完成**
 
 ## 系統介紹
 
@@ -14,7 +15,7 @@
 
 ## 範例網頁
 
-> **這是範例。** 範例用的是模擬資料，沒有連接資料庫。你的操作只存在自己的瀏覽器，別人看不到，隨時可以重設。
+> **這是範例。** 範例用的是模擬資料，沒有連接資料庫。操作僅存於瀏覽器，隨時可以重設。
 
 ### ▶ [開啟範例網頁](https://ja960405-cell.github.io/lc-caffee-ordering/demo/)
 
@@ -26,11 +27,9 @@
 | [櫃台 POS](https://ja960405-cell.github.io/lc-caffee-ordering/demo/pos/index.html) | 點餐收款、訂單、座位，請用電腦或平板開 |
 | [店家後台](https://ja960405-cell.github.io/lc-caffee-ordering/demo/admin/index.html) | 帳務、菜單、優惠券、會員、員工、設定，請用電腦或平板開 |
 
-登入帳號都已經填好，直接按登入即可。
-
 ## 安裝
 
-### ⬇ [下載安裝檔 lc-caffee-install.zip](packages/lc-caffee-install.zip?raw=true)
+### ⬇ [安裝檔下載 lc-caffee-install.zip](packages/lc-caffee-install.zip?raw=true)
 
 | 檔案 | 內容 |
 |---|---|
@@ -67,7 +66,7 @@ mysqldump -u root -p --databases lc_caffee --result-file=lc_caffee_backup.sql
 
 ## ER 圖
 
-資料庫共 13 張表，以「點餐」（`orders`）為中心。
+資料庫總共 13 張表，以「點餐」（`orders`）為中心。
 
 [![ER 圖](docs/ER圖.png)](docs/ER圖.png)
 
@@ -92,4 +91,4 @@ mysqldump -u root -p --databases lc_caffee --result-file=lc_caffee_backup.sql
 | [`docs/報告/`](docs/報告) | 期末報告的 Word 和 PDF |
 | [`docs/開發說明.md`](docs/開發說明.md) | 檔案說明、HTTPS 和測試方法 |
 
-餐點照片來自免費圖庫，出處寫在[照片來源](public/img/照片來源.md)。字型是源泉圓體，採 SIL OFL 1.1 授權。店名、地址、電話、會員和員工都是虛構的。
+**餐點照片來自免費圖庫，出處寫在[照片來源](public/img/照片來源.md)。字型是源泉圓體，採 SIL OFL 1.1 授權。店名、地址、電話、會員和員工都是虛構的。**
