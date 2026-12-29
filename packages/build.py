@@ -17,6 +17,7 @@ def pack(files):  # files = [(壓縮檔裡的名稱, 內容)]
 
 # 只放 Git 追蹤的檔案，自己的 config.local.php 不會被包進去
 web = [f for f in tracked if f.startswith(('public/', 'src/')) or f in ('.htaccess', 'config.local.example.php')]
+web = [f for f in web if not f.endswith('/README.md')]  # 資料夾說明只給 GitHub 看
 assert web and 'config.local.php' not in web
 sql = pack([(f, (ROOT / 'db' / f).read_bytes()) for f in ('01_schema.sql', '02_seed.sql')])
 site = pack([('lc-cafe/' + f, (ROOT / f).read_bytes()) for f in web])
