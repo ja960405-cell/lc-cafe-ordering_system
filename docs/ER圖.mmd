@@ -1,0 +1,95 @@
+erDiagram
+  members["members 會員"] { int member_id PK
+    varchar phone UK
+    varchar password_hash "可空"
+    varchar name
+    date birthday "可空"
+    datetime created_at }
+  employees["employees 員工"] { int employee_id PK
+    varchar username UK
+    varchar password_hash
+    varchar name
+    varchar job_title
+    bool is_manager
+    bool is_active }
+  seats["seats 座位"] { int seat_id PK
+    varchar seat_code UK
+    tinyint capacity
+    bool is_active }
+  menu_categories["menu_categories 菜單分類"] { int category_id PK
+    varchar name UK
+    varchar name_en
+    smallint sort_order }
+  menu_items["menu_items 菜單"] { int item_id PK
+    int category_id FK
+    varchar name UK
+    varchar description
+    varchar name_en
+    varchar description_en
+    varchar image_path "可空"
+    decimal price
+    int stock
+    bool is_drink
+    bool is_active
+    bool allergens_checked }
+  coupons["coupons 優惠券"] { int coupon_id PK
+    varchar name UK
+    enum discount_type
+    decimal discount_value
+    decimal min_spend }
+  member_coupons["member_coupons 會員持有券"] { int member_coupon_id PK
+    int member_id FK
+    int coupon_id FK
+    datetime issued_at
+    date expires_on }
+  payment_methods["payment_methods 付款方式"] { int payment_method_id PK
+    varchar name UK
+    varchar name_en
+    enum channel
+    bool is_active }
+  orders["orders 點餐"] { int order_id PK
+    int seat_id FK "空=外帶"
+    int member_id FK "可空"
+    int employee_id FK "可空"
+    int member_coupon_id FK,UK "可空"
+    enum status
+    decimal total
+    varchar note
+    datetime created_at
+    datetime pickup_at "可空，外帶用"
+    varchar pickup_surname "可空"
+    enum pickup_sex "可空"
+    char pickup_phone3 "可空"
+    char device_hash "可空" }
+  order_items["order_items 點餐明細"] { int order_item_id PK
+    int order_id FK
+    int item_id FK
+    smallint quantity
+    decimal unit_price
+    varchar customization }
+  payments["payments 付款紀錄"] { int payment_id PK
+    int order_id FK
+    int payment_method_id FK
+    decimal amount
+    enum status
+    varchar transaction_no UK
+    datetime paid_at }
+  allergens["allergens 過敏原"] { int allergen_id PK
+    varchar name UK
+    varchar name_en
+    smallint sort_order }
+  menu_item_allergens["menu_item_allergens 品項過敏原"] { int item_id PK,FK
+    int allergen_id PK,FK }
+  menu_items ||--o{ menu_item_allergens : "含有"
+  allergens ||--o{ menu_item_allergens : "標示"
+  menu_categories ||--o{ menu_items : "分類"
+  members ||--o{ member_coupons : "持有"
+  coupons ||--o{ member_coupons : "發放"
+  seats |o--o{ orders : "使用"
+  members |o--o{ orders : "消費"
+  employees |o--o{ orders : "接單"
+  member_coupons |o--o| orders : "折抵"
+  orders ||--o{ order_items : "包含"
+  menu_items ||--o{ order_items : "被點"
+  orders ||--o{ payments : "付款"
+  payment_methods ||--o{ payments : "使用"

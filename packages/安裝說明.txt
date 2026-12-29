@@ -1,0 +1,132 @@
+﻿L & C Caffee 點餐系統　安裝說明
+================================
+
+這是「資料庫系統與實習」的期末作業，在自己的電腦上執行。
+以下以 Windows 為例，照順序做就可以。
+
+
+一、壓縮檔裡有什麼
+------------------
+安裝說明.txt　這份說明
+sql.zip　　　 資料庫：01_schema.sql（建立 13 張表）、02_seed.sql（測試資料）
+web.zip　　　 網頁：解壓縮後是 lc-caffee 資料夾
+
+
+二、先準備兩樣東西
+------------------
+1. MySQL 8.0 以上（MySQL Community Server），可以一起裝 MySQL Workbench。
+   安裝時設定的 root 密碼要記住。
+
+2. PHP 8.2 以上。最簡單的方法是安裝 XAMPP，只會用到裡面的 PHP：
+   C:\xampp\php\php.exe
+
+   注意：不要用 XAMPP 內附的 MySQL。它其實是 MariaDB，匯入會失敗，
+   也會和你自己裝的 MySQL 搶同一個連接埠 3306。
+   XAMPP Control Panel 裡的 MySQL 不要按 Start。
+
+
+三、匯入資料庫
+--------------
+注意：01_schema.sql 會先刪除名叫 lc_caffee 的舊資料庫。
+      如果裡面有要保留的資料，請先備份。
+
+先把 sql.zip 解壓縮，再選一種方法。
+
+方法 A：用 MySQL Workbench
+1. 用 root 連線。
+2. File > Open SQL Script，選 01_schema.sql，按閃電圖示執行整份。
+3. 再用同樣的方法執行 02_seed.sql。順序不能相反。
+
+方法 B：用命令列
+1. 在放 SQL 檔的資料夾開啟命令提示字元，輸入：
+       mysql -u root -p --default-character-set=utf8mb4
+2. 輸入 root 密碼後，執行：
+       SOURCE 01_schema.sql
+       SOURCE 02_seed.sql
+
+
+四、建立網頁用的資料庫帳號
+--------------------------
+同樣用 root 執行下面兩行，把「你的密碼」換成自己取的密碼：
+
+    CREATE USER 'lc_dev'@'localhost' IDENTIFIED BY '你的密碼';
+    GRANT SELECT, INSERT, UPDATE, DELETE ON lc_caffee.* TO 'lc_dev'@'localhost';
+
+如果顯示帳號已經存在，改用這一行設定新密碼，再執行上面的 GRANT：
+
+    ALTER USER 'lc_dev'@'localhost' IDENTIFIED BY '你的密碼';
+
+
+五、設定網頁
+------------
+1. 把 web.zip 解壓縮，例如放在 C:\lc-caffee。
+   打開後要直接看到 public、src 和 config.local.example.php。
+2. 複製 config.local.example.php，新檔名取為 config.local.php。
+3. 用記事本打開 config.local.php，把 '你的密碼' 改成第四步設定的密碼後存檔。
+
+
+六、啟動
+--------
+1. 開啟命令提示字元，輸入：
+       cd /d C:\lc-caffee
+       C:\xampp\php\php.exe -S localhost:8000 -t public
+2. 看到「Development Server (http://localhost:8000) started」就是成功了。
+   使用期間不要關掉這個視窗；要結束時按 Ctrl + C。
+
+
+七、開啟網頁
+------------
+內用點餐　http://localhost:8000/?seat=A1
+外帶點餐　http://localhost:8000/?mode=takeout
+網頁菜單　http://localhost:8000/
+櫃台 POS　http://localhost:8000/pos/
+店家後台　http://localhost:8000/admin/
+
+測試帳號（都是虛構的，密碼都是 test1234）
+    POS：　　staff1、staff2、manager
+    後台：　 manager
+    網頁會員：手機 0900000001 或 0900000002
+
+建議先試一次完整流程：
+1. 開內用點餐，送出一張訂單。
+2. 到 POS 的「訂單」接單，再到「座位」點 A1 收款。
+3. 到後台的「帳務」查看剛才的收款。
+
+
+八、常見問題
+------------
+匯入時出現 Unknown collation: 'utf8mb4_0900_ai_ci'
+    連到的是 MariaDB，不是 MySQL。請停用 XAMPP 的 MySQL，改連自己裝的 MySQL。
+    只能用 MariaDB 時，把 01_schema.sql 第 5 行的
+    COLLATE utf8mb4_0900_ai_ci 刪掉再匯入。
+
+網頁顯示「系統忙碌，請稍後再試」
+    連不到資料庫。請確認 MySQL 已經啟動，config.local.php 的密碼正確，
+    而且第三、四步都做過。實際原因會顯示在執行 php 的視窗。
+
+出現 could not find driver
+    PHP 沒有開啟 MySQL 功能。打開 php.ini，把 ;extension=pdo_mysql 和
+    ;extension=mbstring 前面的分號刪掉，再重新啟動。XAMPP 預設已經開啟。
+
+顯示連接埠 8000 已被使用
+    把啟動指令和網址裡的 8000 都改成 8001。
+
+想用手機開啟點餐頁
+    1. 啟動指令的 localhost 改成 0.0.0.0，手機和電腦連同一個 Wi-Fi。
+    2. 手機開啟 http://電腦的區域網路 IP:8000/?seat=A1
+       （在命令提示字元輸入 ipconfig 可以查到 IP）
+    3. Windows 防火牆詢問時，允許私人網路。
+
+手機上的會員頁沒有登入表單
+    為了保護密碼，手機要用 https 開啟才能登入會員：
+    1. 把 lc-caffee 資料夾放到 C:\xampp\htdocs。
+    2. 在 XAMPP Control Panel 只啟動 Apache，資料庫繼續用自己裝的 MySQL。
+    3. 手機開啟 https://電腦的區域網路 IP/lc-caffee/public/
+    4. 瀏覽器會警告憑證不受信任，因為 XAMPP 的憑證是自己簽的，
+       展示時選擇繼續前往即可。
+    這個做法還沒有在實際的 XAMPP 上測試過。
+
+
+九、測試環境
+------------
+在 PHP 8.3、MySQL 8.0.46 測試過。線上結帳只做到選擇付款方式，不會真的扣款。

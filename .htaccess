@@ -1,0 +1,4 @@
+# 放在 XAMPP htdocs 時，不讓瀏覽器直接讀到設定檔與文件
+<FilesMatch "^(config.*|.*\.md|\..*)$">
+  Require all denied
+</FilesMatch>

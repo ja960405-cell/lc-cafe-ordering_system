@@ -1,0 +1,11 @@
+/* 範例專用：每一頁最上面的提示列。其他樣式都和正式系統共用 assets/ 裡的檔案 */
+.demo-strip{display:flex;align-items:center;gap:.6rem;height:32px;margin:0;padding:0 1rem;background:#fff3dc;color:#4b2a1c;font-size:.85rem;line-height:1;white-space:nowrap;overflow:hidden}
+.demo-strip span{overflow:hidden;text-overflow:ellipsis}.demo-strip a{margin-left:auto;color:inherit}
+.pos.back .demo-strip,.pos.login .demo-strip{position:sticky;top:0;z-index:5}.pos.back .bar,.pos.login .bar{top:32px}
+.admin>.demo-strip{margin-left:-168px}.admin .side{top:96px}
+@media print{.demo-strip{display:none}}
+/* 範例首頁 */
+.start{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;gap:1.75rem}.start h2{margin:0 0 .5rem}.start p{margin:.25rem 0}
+.start .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.75rem}
+.start .links a{display:block;padding:.9rem 1rem;border:2px solid var(--acc);border-radius:3px;color:var(--acc);font-weight:700;text-decoration:none}.start .links a:hover{background:var(--acc);color:#fff}.start .links small{display:block;margin-top:.2rem;font-weight:500;color:inherit}
+.start .note{padding:.9rem 1rem;background:#fff3dc;border-left:4px solid var(--hot)}
