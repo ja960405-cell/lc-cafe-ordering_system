@@ -34,16 +34,36 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `安裝說明.txt` | 詳細的安裝步驟和常見問題 |
-| `sql.zip` | 建立資料表和測試資料的 SQL |
+| `安裝說明.txt` | 每一步的完整指令、備份方法和常見問題 |
+| `sql.zip` | 建立資料庫和測試資料的 SQL |
 | `web.zip` | 網頁檔 |
 
-1. 準備 MySQL 8.0 以上和 PHP 8.2 以上（可以用 XAMPP 內附的 PHP）。
-2. 依序匯入 `01_schema.sql` 和 `02_seed.sql`。第一個檔案會先刪除舊的 `lc_caffee` 資料庫。
-3. 建立資料庫帳號，填進 `config.local.php`。
-4. 啟動 PHP，開啟 `http://localhost:8000`。
+### 安裝前請注意：會不會蓋掉原本的檔案
 
-XAMPP 內附的資料庫是 MariaDB，匯入會失敗，請用 MySQL。每一步的指令都寫在 `安裝說明.txt`。
+| 你的情況 | 會發生什麼事 | 怎麼做 |
+|---|---|---|
+| 第一次安裝，MySQL 裡沒有叫 `lc_caffee` 的資料庫 | 不會動到你原有的資料 | 直接照下面的步驟做 |
+| 以前裝過，或剛好有同名的 `lc_caffee` 資料庫 | `01_schema.sql` 會**刪除整個 `lc_caffee`** 再重新建立，裡面的資料無法復原 | 要保留的話，**先備份再匯入** |
+| 電腦裡已經有舊的 `lc-caffee` 網頁資料夾 | 解壓縮到同一個位置，同名的檔案會被取代 | 先把舊資料夾改名，或解壓縮到新的空資料夾 |
+
+其他名稱的資料庫不受影響。不確定有沒有同名資料庫時，用 root 登入 MySQL 執行 `SHOW DATABASES LIKE 'lc_caffee';`，沒有列出任何名稱就是沒有。
+
+備份指令（在命令提示字元執行，會產生 `lc_caffee_backup.sql`）：
+
+```
+mysqldump -u root -p --databases lc_caffee --result-file=lc_caffee_backup.sql
+```
+
+### 安裝步驟
+
+以 Windows 為例。
+
+1. **準備 MySQL 和 PHP。** 安裝 MySQL 8.0 以上和 PHP 8.2 以上。PHP 可以用 XAMPP 內附的，但資料庫不行：XAMPP 內附的是 MariaDB，匯入會失敗，請另外安裝 MySQL。
+2. **匯入資料庫。** 解壓縮 `sql.zip`，用 MySQL Workbench 先執行 `01_schema.sql`，再執行 `02_seed.sql`。完成後會多一個 `lc_caffee` 資料庫，裡面有 13 張表和測試資料。
+3. **建立網頁要用的資料庫帳號。** 照 `安裝說明.txt` 第四步執行兩行 SQL，密碼自己取。
+4. **設定網頁。** 解壓縮 `web.zip`，會得到 `lc-caffee` 資料夾，把它移到 `C:\`。複製裡面的 `config.local.example.php`，改名為 `config.local.php`，填入上一步的密碼。
+5. **啟動。** 在命令提示字元進入 `lc-caffee` 資料夾，執行 `C:\xampp\php\php.exe -S localhost:8000 -t public`，視窗不要關掉。
+6. **打開網頁。** 用瀏覽器開啟 `http://localhost:8000`，看到菜單就是安裝成功。POS 在 `/pos/`，後台在 `/admin/`，測試帳號寫在 `安裝說明.txt`。
 
 ## ER 圖
 

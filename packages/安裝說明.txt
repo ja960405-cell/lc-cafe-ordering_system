@@ -3,6 +3,40 @@
 
 這是「資料庫系統與實習」的期末作業，在自己的電腦上執行。
 以下以 Windows 為例，照順序做就可以。
+安裝前請先看「零、會不會蓋掉原本的檔案」。
+
+
+零、會不會蓋掉原本的檔案
+------------------------
+【第一次安裝】
+    MySQL 裡沒有叫 lc_caffee 的資料庫，電腦裡也沒有舊的 lc-caffee 資料夾：
+    不會動到你原有的資料，直接從「一」開始做。
+
+【以前裝過，或剛好有同名的 lc_caffee 資料庫】
+    01_schema.sql 會刪除整個 lc_caffee 資料庫，再重新建立。
+    裡面的資料會全部消失，無法復原。要保留的話，請先備份。
+    其他名稱的資料庫不受影響。
+
+    不確定有沒有？用 root 登入 MySQL，執行：
+        SHOW DATABASES LIKE 'lc_caffee';
+    沒有列出任何名稱，就是沒有。
+
+    備份方法 A：用 MySQL Workbench
+        Server > Data Export，勾選 lc_caffee，
+        選 Export to Self-Contained File，再按 Start Export。
+
+    備份方法 B：用命令提示字元
+        mysqldump -u root -p --databases lc_caffee --result-file=lc_caffee_backup.sql
+        備份檔 lc_caffee_backup.sql 會在目前的資料夾，請先確認檔案存在再繼續。
+
+    之後要換回舊資料時，匯入這個備份檔。
+    同名的資料表會換回備份時的內容，新裝的資料也會被蓋掉。
+
+【電腦裡已經有舊的 lc-caffee 網頁資料夾】
+    解壓縮到同一個位置，同名的檔案會被取代，你改過的內容會不見。
+    請先把舊資料夾改名，例如 lc-caffee-old，再放新的。
+    安裝檔裡沒有 config.local.php，所以不會蓋掉你原本的設定檔，
+    要沿用舊設定時，可以把它複製到新資料夾。
 
 
 一、壓縮檔裡有什麼
@@ -27,8 +61,8 @@ web.zip　　　 網頁：解壓縮後是 lc-caffee 資料夾
 
 三、匯入資料庫
 --------------
-注意：01_schema.sql 會先刪除名叫 lc_caffee 的舊資料庫。
-      如果裡面有要保留的資料，請先備份。
+注意：如果已經有叫 lc_caffee 的資料庫，這一步會把它整個刪除再重建。
+      要保留裡面的資料，請先照「零」的方法備份。
 
 先把 sql.zip 解壓縮，再選一種方法。
 
@@ -44,6 +78,12 @@ web.zip　　　 網頁：解壓縮後是 lc-caffee 資料夾
        SOURCE 01_schema.sql
        SOURCE 02_seed.sql
 
+   如果顯示「'mysql' 不是內部或外部命令」，把 mysql 換成完整路徑，例如：
+       "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
+   資料夾名稱裡的 8.0 要換成你安裝的版本。mysqldump 也在同一個資料夾。
+
+完成後會多一個 lc_caffee 資料庫，裡面有 13 張表和測試資料。
+
 
 四、建立網頁用的資料庫帳號
 --------------------------
@@ -52,15 +92,17 @@ web.zip　　　 網頁：解壓縮後是 lc-caffee 資料夾
     CREATE USER 'lc_dev'@'localhost' IDENTIFIED BY '你的密碼';
     GRANT SELECT, INSERT, UPDATE, DELETE ON lc_caffee.* TO 'lc_dev'@'localhost';
 
-如果顯示帳號已經存在，改用這一行設定新密碼，再執行上面的 GRANT：
+如果顯示帳號已經存在，表示以前建過 lc_dev。
+沒有其他程式在用它的話，用這一行換成新密碼，再執行上面的 GRANT：
 
     ALTER USER 'lc_dev'@'localhost' IDENTIFIED BY '你的密碼';
 
 
 五、設定網頁
 ------------
-1. 把 web.zip 解壓縮，例如放在 C:\lc-caffee。
-   打開後要直接看到 public、src 和 config.local.example.php。
+1. 把 web.zip 解壓縮，會得到 lc-caffee 資料夾，把它移到 C:\。
+   C:\ 裡已經有 lc-caffee 資料夾時，先把舊的改名，不要直接取代。
+   打開 C:\lc-caffee，要直接看到 public、src 和 config.local.example.php。
 2. 複製 config.local.example.php，新檔名取為 config.local.php。
 3. 用記事本打開 config.local.php，把 '你的密碼' 改成第四步設定的密碼後存檔。
 
