@@ -20,8 +20,6 @@
 
 ### ▶ [資料庫預覽](https://ja960405-cell.github.io/lc-caffee-ordering/demo/database.html)
 
-不用安裝就能看 13 張表的欄位、關聯和測試資料，只能看，不能修改。
-
 ### ▶ [開啟範例網頁](https://ja960405-cell.github.io/lc-caffee-ordering/demo/)
 
 | 直接前往 | 內容 |
