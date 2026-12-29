@@ -1,5 +1,5 @@
 <?php
-// 複製成 config.local.php，再填入自己的帳號密碼（這個檔案不會被 Git 記錄）
+// 資料庫連線設定的範本：複製成 config.local.php，再填入自己的帳號密碼（這個檔案不會被 Git 記錄）
 return [
     'dsn'  => 'mysql:host=127.0.0.1;port=3306;dbname=lc_cafe;charset=utf8mb4',
     'user' => 'lc_dev',
